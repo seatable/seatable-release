@@ -16,7 +16,7 @@ jobs:
       git_tag_prefix: ${{ steps.extract_github_ref_prefix.outputs.git_tag_prefix }}
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name : Validate github.ref format in case of others triggers used
         id: validate_github_ref
         run: |
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: vaildate yml files
         uses: mikefarah/yq@v4
         with:
@@ -56,11 +56,11 @@ jobs:
       - validate-yml
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Compress content of compose folder
         run: tar -czvf seatable-compose.tar.gz -C compose/ .
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.init-vars.outputs.git_tag_prefix }}v${{ needs.init-vars.outputs.version }}
           files: |
